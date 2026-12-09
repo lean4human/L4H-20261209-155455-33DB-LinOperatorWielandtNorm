@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-155455-33DB-LinOperatorWielandtNorm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does Lin’s Conjecture 3.4 hold for every choice of complex matrices and map satisfying the assumptions below?\n$$\n\\left\\|\\Phi(X^*AY)\\,\\Phi(Y^*AY)^{-1}\\,\\Phi(Y^*AX)\\,\\Phi(X^*AX)^{-1}\\right\\|_{\\mathrm{op}}\n\\leq \\left(\\frac{M-m}{M+m}\\right)^2.\n$$",
+          "title": "Lin’s operator Wielandt norm conjecture for complex matrices with invertible images",
+          "value": "The conjecture asks whether the same coefficient in the operator Wielandt order inequality also bounds the operator norm after right multiplication by the inverse of the last compressed image."
+        },
+        "zh": {
+          "statement": "对于满足下列假设的任意复矩阵和映射，林明华的猜想 3.4 是否成立？\n$$\n\\left\\|\\Phi(X^*AY)\\,\\Phi(Y^*AY)^{-1}\\,\\Phi(Y^*AX)\\,\\Phi(X^*AX)^{-1}\\right\\|_{\\mathrm{op}}\n\\leq \\left(\\frac{M-m}{M+m}\\right)^2.\n$$",
+          "title": "林明华的算子维兰特范数猜想（两个压缩像可逆的复矩阵情形）",
+          "value": "这个猜想检验算子维兰特序不等式中的常数，能否在右乘最后一个压缩像的逆之后继续控制乘积的算子范数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Minghua Lin"
+        ],
+        "locator": "§3, p. 7, Conjecture 3.4, equation (3.8). Its hypotheses refer to Theorem 3.1 and the definition of 2-positivity on p. 6.",
+        "path": "README.md",
+        "prior_credit": "Minghua Lin posed (3.8) in arXiv:1212.5690v1. The Bhatia–Davis order bound recorded in Theorem 3.1 is the starting point for the norm question. The cited fixed TrureTuring declaration gives a complex 4-by-4 counterexample with both compressed images invertible, which refutes the original universal assertion.",
+        "revision": "e371a8884107fc490377f4a90263ce51be02f27d",
+        "sha256": "3bb1879152656cb44ede82eaf170075f90337c7f5b9a29f81c85bd6ccf5f4a78"
+      },
+      "state": "preparing",
+      "target_digest": "2d3b519117104f1a2b44d43d85c8dffee7fcdf41820964555f2137443ed53238"
+    }
+  }
 }
