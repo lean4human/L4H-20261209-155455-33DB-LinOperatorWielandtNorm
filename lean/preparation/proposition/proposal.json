@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Quantify over all dimensions $n,k\\in\\mathbb N$, Hermitian $A\\in M_n(\\mathbb C)$, and real numbers $0<m\\leq M$ with $mI_n\\preceq A\\preceq MI_n$ in the positive semidefinite order.",
+      "id": "matrix-domains",
+      "lean_fragment": "  ∀ (n k : ℕ) (A X Y : Matrix (Fin n) (Fin n) ℂ) (m M : ℝ)\n    (Φ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin k) (Fin k) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Quantify over all dimensions $n,k\\in\\mathbb N$, Hermitian $A\\in M_n(\\mathbb C)$, and real numbers $0<m\\leq M$ with $mI_n\\preceq A\\preceq MI_n$ in the positive semidefinite order.",
+      "id": "spectral-order",
+      "lean_fragment": "    0 < m → m ≤ M → A.IsHermitian →\n    (A - (m : ℂ) • 1).PosSemidef → ((M : ℂ) • 1 - A).PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X,Y\\in M_n(\\mathbb C)$ be partial isometries with orthogonal ranges, so $XX^*X=X$, $YY^*Y=Y$, and $X^*Y=0$.",
+      "id": "partial-isometries",
+      "lean_fragment": "    LinOperatorWielandt.IsPartialIsometry X → LinOperatorWielandt.IsPartialIsometry Y → Xᴴ * Y = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Phi:M_n(\\mathbb C)\\to M_k(\\mathbb C)$ be any complex-linear map with $\\Phi(I_n)=I_k$ satisfying\n$$\n\\begin{pmatrix}B&C\\\\ C^*&D\\end{pmatrix}\\succeq 0\n\\quad\\Longrightarrow\\quad\n\\begin{pmatrix}\\Phi(B)&\\Phi(C)\\\\ \\Phi(C^*)&\\Phi(D)\\end{pmatrix}\\succeq 0\n$$\nfor all $B,C,D\\in M_n(\\mathbb C)$.",
+      "id": "unital-two-positivity",
+      "lean_fragment": "def LinOperatorWielandt.IsUnitalTwoPositive {n k : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin k) (Fin k) ℂ) : Prop :=\n  Φ 1 = 1 ∧ ∀ A B C : Matrix (Fin n) (Fin n) ℂ,\n    (Matrix.fromBlocks A B Bᴴ C).PosSemidef →\n      (Matrix.fromBlocks (Φ A) (Φ B) (Φ Bᴴ) (Φ C)).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require $\\Phi(Y^*AY)$ and $\\Phi(X^*AX)$ to be invertible.",
+      "id": "ordinary-inverses",
+      "lean_fragment": "    IsUnit (Φ (Yᴴ * A * Y)).det → IsUnit (Φ (Xᴴ * A * X)).det →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The symbol $*$ denotes conjugate transpose and $\\|\\cdot\\|_{\\mathrm{op}}$ is the operator norm induced by the Euclidean vector norm on $\\mathbb C^k$.",
+      "id": "euclidean-norm",
+      "lean_fragment": "def LinOperatorWielandt.NormLE {k : ℕ} (T : Matrix (Fin k) (Fin k) ℂ) (c : ℝ) : Prop :=\n  ∀ v : EuclideanSpace ℂ (Fin k), ‖(Matrix.toEuclideanLin T) v‖ ≤ c * ‖v‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does Lin’s Conjecture 3.4 hold for every choice of complex matrices and map satisfying the assumptions below?\n$$\n\\left\\|\\Phi(X^*AY)\\,\\Phi(Y^*AY)^{-1}\\,\\Phi(Y^*AX)\\,\\Phi(X^*AX)^{-1}\\right\\|_{\\mathrm{op}}\n\\leq \\left(\\frac{M-m}{M+m}\\right)^2.\n$$",
+      "id": "product-inequality",
+      "lean_fragment": "    LinOperatorWielandt.NormLE\n      (Φ (Xᴴ * A * Y) * (Φ (Yᴴ * A * Y))⁻¹ * Φ (Yᴴ * A * X) * (Φ (Xᴴ * A * X))⁻¹)\n      (((M - m) / (M + m)) ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e371a8884107fc490377f4a90263ce51be02f27d",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the complex matrix version in arbitrary finite input and output dimensions with both compressed images invertible. The cited Trureturing result supplies a counterexample in dimension four, which also settles the original universal conjecture.",
+      "credit": "Minghua Lin posed the conjecture in the third section of his December 2012 preprint. Bhatia and Davis established the preceding operator order inequality, independently of Wang and Ip. Trureturing is credited for the cited formal refutation.",
+      "motivation": "Lin asked whether the coefficient in the operator Wielandt order inequality also bounds the operator norm after right multiplication by the inverse of the image of the compression by the first partial isometry.",
+      "statement": "Does Lin’s Conjecture 3.4 hold for every choice of complex matrices and map satisfying the assumptions below?\n$$\n\\left\\|\\Phi(X^*AY)\\,\\Phi(Y^*AY)^{-1}\\,\\Phi(Y^*AX)\\,\\Phi(X^*AX)^{-1}\\right\\|_{\\mathrm{op}}\n\\leq \\left(\\frac{M-m}{M+m}\\right)^2.\n$$",
+      "title": "Lin’s operator Wielandt norm conjecture for complex matrices with invertible images"
+    },
+    "zh": {
+      "contribution": "冻结目标把问题写成任意有限输入及输出维数的复矩阵命题，并要求两个压缩像均可逆。所引 Trureturing 声明给出四阶反例，也据此否证论文中的普遍猜想。",
+      "credit": "林明华在二零一二年十二月预印本第三节提出该猜想。Bhatia 和 Davis 证明了此前的算子序不等式，Wang 和 Ip 独立得到该结果。所引形式化否证归功于 Trureturing。",
+      "motivation": "林明华问，在右乘第一个部分等距算子所对应的压缩像的逆以后，算子维兰特序不等式中的系数是否仍能控制乘积的算子范数。",
+      "statement": "对于满足下列假设的任意复矩阵和映射，林明华的猜想 3.4 是否成立？\n$$\n\\left\\|\\Phi(X^*AY)\\,\\Phi(Y^*AY)^{-1}\\,\\Phi(Y^*AX)\\,\\Phi(X^*AX)^{-1}\\right\\|_{\\mathrm{op}}\n\\leq \\left(\\frac{M-m}{M+m}\\right)^2.\n$$",
+      "title": "林明华的算子维兰特范数猜想（两个压缩像可逆的复矩阵情形）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155455-33DB-LinOperatorWielandtNorm",
+  "review_scope": {
+    "boundary_cases": "The spectral lower bound is strictly positive, so the sum of the bounds is positive. Equal spectral bounds force the off-diagonal compressions to vanish by orthogonality. A zero output dimension gives a trivial norm bound, while a zero input dimension cannot map unitally to a positive output dimension.",
+    "correspondence": {
+      "conclusion": "The target bounds the Euclidean operator norm of the same four factors in the displayed order by the square of the quotient of the difference of the spectral bounds by their sum.",
+      "correspondence": "The bilingual manuscript states the question in words and formulas. The Lean target asserts the affirmative universal proposition, expressed as a pointwise norm bound on every vector. Its negation is the direction of the cited formal counterexample.",
+      "definitions": "In the complex matrix specialization, adjoints are conjugate transposes, operator order is the positive semidefinite order, and the operator norm comes from the Euclidean vector norm. The partial isometry and block positivity predicates implement the corresponding operator definitions.",
+      "hypotheses": "The target includes positive real spectral bounds, a Hermitian matrix, partial isometries with orthogonal ranges, and a unital complex-linear two-positive map. Both compression images have unit determinants so the two displayed inverses exist.",
+      "reviewer": "site-review-X-9AzgZO0r_zICajMMCqNmE2q1lDD5WmA0TToQPPps0",
+      "scope": "The paper uses bounded Hilbert space operators. The explicitly titled complex matrix specialization covers arbitrary finite input and output dimensions and uses ordinary inverses. A counterexample there is an instance that refutes the original universal assertion.",
+      "source_statement": "Lin’s Conjecture Three Point Four and its displayed inequality on page seven ask for a universal bound. The conjecture imports the assumptions of Theorem Three Point One and the two-positivity definition on page six."
+    },
+    "dependencies": "The source assumptions come from the opening of the third section and its first theorem. The target encodes them with Mathlib matrix positivity, linear maps, determinant units, nonsingular inverses, and Euclidean spaces. The later Trureturing result supplies a separate refutation.",
+    "domains": "The input operators act on one finite-dimensional complex Hilbert space. The two-positive complex-linear map takes its full matrix algebra to the full matrix algebra on a second such space. Both dimensions are universally quantified.",
+    "nonvacuity": "The pinned result supplies a four-dimensional instance with orthogonal-range partial isometries, a unital two-positive map, strictly positive lower spectral bound, and two invertible compressed images. Thus the hypotheses hold at a genuine counterexample.",
+    "preparer": "site-publication-e371a8884107fc490377f4a90263ce51be02f27d",
+    "reviewer": "site-review-X-9AzgZO0r_zICajMMCqNmE2q1lDD5WmA0TToQPPps0",
+    "source_sha256": "3bb1879152656cb44ede82eaf170075f90337c7f5b9a29f81c85bd6ccf5f4a78",
+    "target_digest": "2d3b519117104f1a2b44d43d85c8dffee7fcdf41820964555f2137443ed53238"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Minghua Lin"
+    ],
+    "locator": "§3, p. 7, Conjecture 3.4, equation (3.8). Its hypotheses refer to Theorem 3.1 and the definition of 2-positivity on p. 6.",
+    "path": "README.md",
+    "prior_credit": "Minghua Lin posed (3.8) in arXiv:1212.5690v1. The Bhatia–Davis order bound recorded in Theorem 3.1 is the starting point for the norm question. The cited fixed TrureTuring declaration gives a complex 4-by-4 counterexample with both compressed images invertible, which refutes the original universal assertion.",
+    "revision": "e371a8884107fc490377f4a90263ce51be02f27d",
+    "sha256": "3bb1879152656cb44ede82eaf170075f90337c7f5b9a29f81c85bd6ccf5f4a78"
+  },
+  "source_digest": "3bb1879152656cb44ede82eaf170075f90337c7f5b9a29f81c85bd6ccf5f4a78",
+  "sources": {
+    "README.md": {
+      "sha256": "3bb1879152656cb44ede82eaf170075f90337c7f5b9a29f81c85bd6ccf5f4a78"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Order\nimport Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.LinearAlgebra.Matrix.NonsingularInverse\nimport Mathlib.LinearAlgebra.Matrix.Notation\n\nopen scoped ComplexOrder\nopen Matrix\n\n/-- The partial isometry identity for a complex matrix. -/\ndef LinOperatorWielandt.IsPartialIsometry {n : ℕ} (X : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  X * Xᴴ * X = X\n\n/-- Unitality and preservation of positivity on two-by-two blocks. -/\ndef LinOperatorWielandt.IsUnitalTwoPositive {n k : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin k) (Fin k) ℂ) : Prop :=\n  Φ 1 = 1 ∧ ∀ A B C : Matrix (Fin n) (Fin n) ℂ,\n    (Matrix.fromBlocks A B Bᴴ C).PosSemidef →\n      (Matrix.fromBlocks (Φ A) (Φ B) (Φ Bᴴ) (Φ C)).PosSemidef\n\n/-- An upper bound on the operator norm induced by the Euclidean norm. -/\ndef LinOperatorWielandt.NormLE {k : ℕ} (T : Matrix (Fin k) (Fin k) ℂ) (c : ℝ) : Prop :=\n  ∀ v : EuclideanSpace ℂ (Fin k), ‖(Matrix.toEuclideanLin T) v‖ ≤ c * ‖v‖\n\n/-- Lin, arXiv:1212.5690v1, §3, Conjecture 3.4, Eq. (3.8), for complex matrices with genuine inverses. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (A X Y : Matrix (Fin n) (Fin n) ℂ) (m M : ℝ)\n    (Φ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin k) (Fin k) ℂ),\n    0 < m → m ≤ M → A.IsHermitian →\n    (A - (m : ℂ) • 1).PosSemidef → ((M : ℂ) • 1 - A).PosSemidef →\n    LinOperatorWielandt.IsPartialIsometry X → LinOperatorWielandt.IsPartialIsometry Y → Xᴴ * Y = 0 →\n    LinOperatorWielandt.IsUnitalTwoPositive Φ →\n    IsUnit (Φ (Yᴴ * A * Y)).det → IsUnit (Φ (Xᴴ * A * X)).det →\n    LinOperatorWielandt.NormLE\n      (Φ (Xᴴ * A * Y) * (Φ (Yᴴ * A * Y))⁻¹ * Φ (Yᴴ * A * X) * (Φ (Xᴴ * A * X))⁻¹)\n      (((M - m) / (M + m)) ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "2d3b519117104f1a2b44d43d85c8dffee7fcdf41820964555f2137443ed53238"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这个猜想检验算子维兰特序不等式中的常数，能否在右乘最后一个压缩像的逆之后继续控制乘积的算子范数。"
         }
       },
+      "review": {
+        "boundary_cases": "The spectral lower bound is strictly positive, so the sum of the bounds is positive. Equal spectral bounds force the off-diagonal compressions to vanish by orthogonality. A zero output dimension gives a trivial norm bound, while a zero input dimension cannot map unitally to a positive output dimension.",
+        "correspondence": {
+          "conclusion": "The target bounds the Euclidean operator norm of the same four factors in the displayed order by the square of the quotient of the difference of the spectral bounds by their sum.",
+          "correspondence": "The bilingual manuscript states the question in words and formulas. The Lean target asserts the affirmative universal proposition, expressed as a pointwise norm bound on every vector. Its negation is the direction of the cited formal counterexample.",
+          "definitions": "In the complex matrix specialization, adjoints are conjugate transposes, operator order is the positive semidefinite order, and the operator norm comes from the Euclidean vector norm. The partial isometry and block positivity predicates implement the corresponding operator definitions.",
+          "hypotheses": "The target includes positive real spectral bounds, a Hermitian matrix, partial isometries with orthogonal ranges, and a unital complex-linear two-positive map. Both compression images have unit determinants so the two displayed inverses exist.",
+          "reviewer": "site-review-X-9AzgZO0r_zICajMMCqNmE2q1lDD5WmA0TToQPPps0",
+          "scope": "The paper uses bounded Hilbert space operators. The explicitly titled complex matrix specialization covers arbitrary finite input and output dimensions and uses ordinary inverses. A counterexample there is an instance that refutes the original universal assertion.",
+          "source_statement": "Lin’s Conjecture Three Point Four and its displayed inequality on page seven ask for a universal bound. The conjecture imports the assumptions of Theorem Three Point One and the two-positivity definition on page six."
+        },
+        "dependencies": "The source assumptions come from the opening of the third section and its first theorem. The target encodes them with Mathlib matrix positivity, linear maps, determinant units, nonsingular inverses, and Euclidean spaces. The later Trureturing result supplies a separate refutation.",
+        "domains": "The input operators act on one finite-dimensional complex Hilbert space. The two-positive complex-linear map takes its full matrix algebra to the full matrix algebra on a second such space. Both dimensions are universally quantified.",
+        "evidence": {
+          "audit_sha256": "93d6dd257cfa16387617e37c2d14a18b57fe95345bb30eec70683d5be6822696",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d05a00a7121fb3a06424b1228e80f3baf6e47aa00b57c07fcaf85b0c6beeeb15"
+        },
+        "nonvacuity": "The pinned result supplies a four-dimensional instance with orthogonal-range partial isometries, a unital two-positive map, strictly positive lower spectral bound, and two invertible compressed images. Thus the hypotheses hold at a genuine counterexample.",
+        "preparer": "site-publication-e371a8884107fc490377f4a90263ce51be02f27d",
+        "reviewer": "site-review-X-9AzgZO0r_zICajMMCqNmE2q1lDD5WmA0TToQPPps0",
+        "source_sha256": "3bb1879152656cb44ede82eaf170075f90337c7f5b9a29f81c85bd6ccf5f4a78",
+        "target_digest": "2d3b519117104f1a2b44d43d85c8dffee7fcdf41820964555f2137443ed53238"
+      },
       "source": {
         "authors": [
           "Minghua Lin"
@@ -34,7 +58,7 @@
         "revision": "e371a8884107fc490377f4a90263ce51be02f27d",
         "sha256": "3bb1879152656cb44ede82eaf170075f90337c7f5b9a29f81c85bd6ccf5f4a78"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2d3b519117104f1a2b44d43d85c8dffee7fcdf41820964555f2137443ed53238"
     }
   }
