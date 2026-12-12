@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is included. The output in dimension zero is trivial. Unitality precludes zero input dimension with positive output dimension.",
+      "clause": "matrix-domains",
+      "conclusion": "The product and its action on output vectors are formed in the single output matrix algebra, so all four factors have the same size.",
+      "definitions": "Input matrices act on the standard complex Euclidean space of the input dimension. The map has a full matrix algebra of the output dimension as codomain.",
+      "dependencies": "The paper introduces bounded Hilbert space operators in its first section and gives the map definition between unital algebras at the opening of its third section.",
+      "hypotheses": "The binder types establish the dimensions of every matrix and carry the complex linearity of the map. Subsequent implications impose their spectral, geometric, and positivity conditions.",
+      "nonvacuity": "The cited instance uses both input and output dimensions equal to four and establishes the remaining hypotheses there.",
+      "quantifiers": "Both natural-number dimensions are universally quantified, as are the three input matrices, the real bounds, and the complex-linear map.",
+      "scope_and_credit": "The manuscript identifies Lin’s original conjecture and gives its finite-dimensional complex specialization, with freedom in both dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive. The equal-bound case is included and forces the input matrix to be the common scalar times the identity.",
+      "clause": "spectral-order",
+      "conclusion": "The coefficient is calculated from the stated bounds on this matrix, including the square and the sum in the denominator.",
+      "definitions": "The two positive semidefinite differences express the lower and upper operator inequalities after multiplying each real bound by the identity matrix.",
+      "dependencies": "The first theorem in the third section supplies both operator bounds. The introductory convention supplies the identification of a scalar with its multiple of the identity.",
+      "hypotheses": "The lower scalar is strictly positive, the upper is at least the lower, and the matrix is Hermitian. Neither operator bound is strict.",
+      "nonvacuity": "The upstream four-dimensional witness supplies positive lower and upper bounds and positive semidefinite certificates for both matrix differences.",
+      "quantifiers": "The bounds are real and vary universally along with the input matrix. The same two scalars occur in the concluding coefficient.",
+      "scope_and_credit": "The operator order assumptions of the Bhatia–Davis theorem carry over to the finite-dimensional version of Lin’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The partial isometry identities allow zero matrices. In a nonzero output space the invertibility assumptions then rule out a vanishing diagonal compression image.",
+      "clause": "partial-isometries",
+      "conclusion": "The ordered pair determines both diagonal compressions and the two cross compressions, with the adjoint on the left factor of each compression.",
+      "definitions": "Each partial isometry identity says that the product of the matrix, its adjoint, and itself equals the matrix. The adjoint of the first times the second vanishes exactly when their ranges are orthogonal.",
+      "dependencies": "The original geometric hypotheses are in Theorem Three Point One. Conjugate transpose gives the adjoint on the finite complex spaces.",
+      "hypotheses": "The two identities and the single orthogonality condition are distinct implications in the target. The original theorem also assumes orthogonality of the final spaces.",
+      "nonvacuity": "The registered witness uses a projection and a partial isometry onto the orthogonal coordinate subspace. The cited result supplies the geometry premises.",
+      "quantifiers": "The two partial isometries range over all matrices of the input dimension satisfying the two identities and the orthogonality equation.",
+      "scope_and_credit": "The target uses the final-space assumption inherited from the Bhatia–Davis order result in Lin’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular positive semidefinite input blocks are included. Ordinary positivity follows by placing a positive matrix in one diagonal block and zeros elsewhere.",
+      "clause": "unital-two-positivity",
+      "conclusion": "The block implication goes from input positivity to output positivity and forms a hypothesis on the map used in all four factors of the final norm bound.",
+      "definitions": "Unitality means preservation of the identity. Two-positivity means preservation of positive semidefiniteness under entrywise application of the map to the two by two block matrix.",
+      "dependencies": "The definition immediately preceding Theorem Three Point One starts with a unital positive linear map and specifies the input and output blocks explicitly.",
+      "hypotheses": "A positive semidefinite input block matrix is Hermitian, so its lower-left block is the adjoint of the upper-right block. The target applies the map to that adjoint directly.",
+      "nonvacuity": "The fixed counterexample uses a unital map given by a sum of two terms of the form of conjugation by matrices. The source declaration provides its block positivity proof.",
+      "quantifiers": "The linear map varies universally. Its block preservation clause is universally quantified over both diagonal blocks and the upper-right block.",
+      "scope_and_credit": "The matrix block definition follows Lin’s presentation of two-positivity between unital algebras. The later fixed witness supplies one eligible map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular compression images are outside the frozen scope. The paper explicitly mentions a generalized inverse for the related Schwarz inequality.",
+      "clause": "ordinary-inverses",
+      "conclusion": "The inverse of the image of the second diagonal compression is the second factor. The inverse of the image of the first diagonal compression is the last factor.",
+      "definitions": "A square complex matrix is invertible exactly when its determinant is a unit. Under these two hypotheses the Lean matrix inverses are ordinary inverses.",
+      "dependencies": "The two inverse factors are present in Lin’s displayed norm inequality. The frozen interpretation uses the matrix nonsingular inverse and the determinant criteria.",
+      "hypotheses": "The hypotheses apply to the images of the two diagonal compressions under the map. They impose no invertibility requirement on the two cross-compression images.",
+      "nonvacuity": "Both determinant conditions are discharged in the fixed four-dimensional witness, with the second compression image equal to the identity and the first invertible.",
+      "quantifiers": "For each choice of matrix, partial isometries, and map, the hypothesis requires invertibility of both specified image matrices.",
+      "scope_and_credit": "The manuscript explicitly records its ordinary-inverse scope. The existing witness therefore refutes the original conjecture on a case where both inverse expressions are defined.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector satisfies the inequality. The zero-dimensional output space contains only that vector and has the zero operator norm.",
+      "clause": "euclidean-norm",
+      "conclusion": "The proposition bounds the action of the full ordered matrix product on every vector. A single unit vector violating the bound suffices to refute it.",
+      "definitions": "The Euclidean operator norm is the norm induced by the Euclidean vector norm. A nonnegative bound on that operator norm is equivalent to the same pointwise bound times the vector norm.",
+      "dependencies": "The introductory operator-norm convention applies to the norm in Conjecture Three Point Four. Mathlib supplies the corresponding Euclidean matrix action.",
+      "hypotheses": "The linear action is the matrix acting on the output Euclidean space. The desired coefficient is a square and hence satisfies the nonnegativity needed for this interpretation.",
+      "nonvacuity": "The fixed declaration records a unit coordinate vector in dimension four whose image under the product violates the stated bound.",
+      "quantifiers": "The norm bound requires the displayed pointwise inequality on every output-space vector, which includes every unit vector.",
+      "scope_and_credit": "Lin’s norm notation specializes to the Euclidean operator norm on finite complex Hilbert spaces. The fixed Trureturing result uses that same pointwise bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal upper and lower bounds yield a zero coefficient and a zero cross term by orthogonality. For the admissible positive bounds the sum in the denominator is positive.",
+      "clause": "product-inequality",
+      "conclusion": "The operator norm of the product is at most the square of the difference of the bounds divided by their sum. The target asserts this inequality in the direction printed by Lin.",
+      "definitions": "Each star denotes a conjugate transpose. The four factors use the two cross-compression images with the two inverse diagonal-compression images in the order stated.",
+      "dependencies": "The formula is the displayed inequality in Conjecture Three Point Four. The preceding order inequality motivates it and supplies its assumptions.",
+      "hypotheses": "The conclusion is guarded by the spectral, geometric, unitality, block positivity, and determinant hypotheses already checked in the preceding clauses.",
+      "nonvacuity": "The fixed four-dimensional instance satisfies every hypothesis and yields a strict norm violation. This is a refutation of the positive universal proposition.",
+      "quantifiers": "The bound is asserted for every admissible tuple, and the norm characterization ranges over all output vectors at each tuple.",
+      "scope_and_credit": "The question in this location is Lin’s. The corresponding negative theorem is the separately credited Trureturing refutation at the pinned revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d05a00a7121fb3a06424b1228e80f3baf6e47aa00b57c07fcaf85b0c6beeeb15",
+  "repository": "lean4human/L4H-20261209-155455-33DB-LinOperatorWielandtNorm",
+  "reviewer_operation": "site-review-X-9AzgZO0r_zICajMMCqNmE2q1lDD5WmA0TToQPPps0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript covers the entire displayed product inequality in Lin’s Conjecture Three Point Four for complex matrices with ordinary inverses. It incorporates the positivity and final-space hypotheses of Theorem Three Point One, the opening definition of two-positivity, and the paper’s operator order, adjoint and norm conventions. The clauses account for the quantified domains, spectral bounds, partial isometries, map, inverse conditions, Euclidean norm and complete inequality. Both language versions were checked against the same decoded statement and hypotheses and the frozen Lean definitions. The finite-dimensional scope is shown in both titles, and the later formal counterexample is credited separately from the paper’s original question.",
+  "source_digest": "3bb1879152656cb44ede82eaf170075f90337c7f5b9a29f81c85bd6ccf5f4a78",
+  "target_id": "proposition"
+}
